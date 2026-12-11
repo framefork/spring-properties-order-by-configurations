@@ -11,19 +11,5 @@ permissions:
   checks: write
 
 jobs:
-  checks:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download Test Report
-        uses: dawidd6/action-download-artifact@v9
-        with:
-          name: junit-test-results.*
-          name_is_regexp: true
-          run_id: ${{ github.event.workflow_run.id }}
-
-      - name: Publish Test Report
-        uses: mikepenz/action-junit-report@v5
-        with:
-          commit: ${{github.event.workflow_run.head_sha}}
-          report_paths: '**/build/test-results/test/TEST-*.xml'
-          detailed_summary: true
+  publish:
+    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-publish-test-results.yml@v0.7.1
