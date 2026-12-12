@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   build:
-    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-gradle-build.yml@v0.7.1
+    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-gradle-build.yml@v0.7.2
     with:
       build-jdk: '21'
