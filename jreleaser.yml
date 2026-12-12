@@ -1,23 +1,25 @@
 project:
   vendor: Framefork
   name: spring-properties-order-by-configurations
-  java:
-    groupId: "org.framefork"
-    multiProject: true
+  languages:
+    java:
+      groupId: "org.framefork"
+      multiProject: true
 
 checksum:
   individual: true
 
 signing:
   active: ALWAYS
-  mode: MEMORY
-  armored: true
-  checksums: false
+  pgp:
+    mode: MEMORY
+    armored: true
+    checksums: false
 
 deploy:
   maven:
     pomchecker:
-      version: "1.14.0"
+      version: "1.15.0"
       failOnError: true
       failOnWarning: true
     mavenCentral:
